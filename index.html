@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metric Converter Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- HIDDEN RADIO BUTTONS FOR PAGE NAVIGATION -->
+    <input type="radio" id="page-home" name="page-selector" checked>
+    <input type="radio" id="page-length" name="page-selector">
+    <input type="radio" id="page-area" name="page-selector">
+    <input type="radio" id="page-volume" name="page-selector">
+    <input type="radio" id="page-mass" name="page-selector">
+    <input type="radio" id="page-temperature" name="page-selector">
+    <input type="radio" id="page-currency" name="page-selector">
+    <input type="radio" id="page-history" name="page-selector">
+    <input type="radio" id="page-articles" name="page-selector">
+    <input type="radio" id="page-faq" name="page-selector">
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <label class="navbar-brand" for="page-home" style="cursor: pointer; margin-bottom: 0;">
+                <i class="fas fa-calculator"></i> Metric Converter Pro
+            </label>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <label class="nav-link" for="page-home" style="cursor: pointer; margin-bottom: 0;">Home</label>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="conversionDropdown" role="button" data-bs-toggle="dropdown">
+                            Conversions
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><label class="dropdown-item" for="page-length" style="cursor: pointer; margin-bottom: 0;">Length</label></li>
+                            <li><label class="dropdown-item" for="page-area" style="cursor: pointer; margin-bottom: 0;">Area</label></li>
+                            <li><label class="dropdown-item" for="page-volume" style="cursor: pointer; margin-bottom: 0;">Volume</label></li>
+                            <li><label class="dropdown-item" for="page-mass" style="cursor: pointer; margin-bottom: 0;">Mass</label></li>
+                            <li><label class="dropdown-item" for="page-temperature" style="cursor: pointer; margin-bottom: 0;">Temperature</label></li>
+                            <li><label class="dropdown-item" for="page-currency" style="cursor: pointer; margin-bottom: 0;">Currency</label></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <label class="nav-link" for="page-history" style="cursor: pointer; margin-bottom: 0;">History</label>
+                    </li>
+                    <li class="nav-item">
+                        <label class="nav-link" for="page-articles" style="cursor: pointer; margin-bottom: 0;">Articles</label>
+                    </li>
+                    <li class="nav-item">
+                        <label class="nav-link" for="page-faq" style="cursor: pointer; margin-bottom: 0;">FAQ</label>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div class="page-content page-home">
+        <div class="hero">
+            <div class="container">
+                <h1>Welcome to Metric Converter Pro</h1>
+                <p>Convert between different units of measurement instantly and accurately</p>
+            </div>
+        </div>
+
+        <div class="container-main">
+            <h2 class="section-title">Choose a Conversion Type</h2>
+            <div class="conversion-grid">
+                <label for="page-length" class="conversion-item">
+                    <i class="fas fa-ruler-horizontal"></i>
+                    <h4>Length</h4>
+                    <p>Convert meters, feet, miles, kilometers, and more</p>
+                </label>
+                <label for="page-area" class="conversion-item">
+                    <i class="fas fa-square"></i>
+                    <h4>Area</h4>
+                    <p>Convert square meters, acres, hectares, and more</p>
+                </label>
+                <label for="page-volume" class="conversion-item">
+                    <i class="fas fa-cube"></i>
+                    <h4>Volume</h4>
+                    <p>Convert liters, gallons, cubic meters, and more</p>
+                </label>
+                <label for="page-mass" class="conversion-item">
+                    <i class="fas fa-weight"></i>
+                    <h4>Mass</h4>
+                    <p>Convert kilograms, pounds, ounces, and more</p>
+                </label>
+                <label for="page-temperature" class="conversion-item">
+                    <i class="fas fa-thermometer-half"></i>
+                    <h4>Temperature</h4>
+                    <p>Convert Celsius, Fahrenheit, Kelvin</p>
+                </label>
+                <label for="page-currency" class="conversion-item">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h4>Currency</h4>
+                    <p>Convert between different world currencies</p>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- LENGTH PAGE -->
+    <div class="page-content page-length">
+        <div class="container-main">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><label for="page-home" style="cursor: pointer;">Home</label></li>
+                    <li class="breadcrumb-item active">Length Conversion</li>
+                </ol>
+            </nav>
+            <h2 class="section-title">Length Conversion</h2>
+            <div class="converter-form">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">From Unit</label>
+                            <select class="form-select" id="length-from">
+                                <option>Meters (m)</option>
+                                <option>Kilometers (km)</option>
+                                <option>Centimeters (cm)</option>
+                                <option>Millimeters (mm)</option>
+                                <option>Feet (ft)</option>
+                                <option>Inches (in)</option>
+                                <option>Yards (yd)</option>
+                                <option>Miles (mi)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Value</label>
+                            <input type="number" class="form-control" id="length-value" placeholder="Enter value" value="1">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">To Unit</label>
+                            <select class="form-select" id="length-to">
+                                <option>Meters (m)</option>
+                                <option>Kilometers (km)</option>
+                                <option>Centimeters (cm)</option>
+                                <option>Millimeters (mm)</option>
+                                <option selected>Feet (ft)</option>
+                                <option>Inches (in)</option>
+                                <option>Yards (yd)</option>
+                                <option>Miles (mi)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">&nbsp;</label>
+                            <button class="btn btn-primary w-100" onclick="convert('length')">Convert</button>
+                            <div id="length-result" class="mt-3 text-center fw-bold text-primary" style="font-size: 1.2rem;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h3 style="color: #667eea; margin-top: 2rem; margin-bottom: 1rem;">Conversion Chart</h3>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Unit</th>
+                            <th>Abbreviation</th>
+                            <th>Conversion to Meters</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Millimeter</td><td>mm</td><td>0.001 m</td></tr>
+                        <tr><td>Centimeter</td><td>cm</td><td>0.01 m</td></tr>
+                        <tr><td>Meter</td><td>m</td><td>1 m</td></tr>
+                        <tr><td>Kilometer</td><td>km</td><td>1000 m</td></tr>
+                        <tr><td>Inch</td><td>in</td><td>0.0254 m</td></tr>
+                        <tr><td>Foot</td><td>ft</td><td>0.3048 m</td></tr>
+                        <tr><td>Yard</td><td>yd</td><td>0.9144 m</td></tr>
+                        <tr><td>Mile</td><td>mi</td><td>1609.34 m</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- AREA PAGE -->
+    <div class="page-content page-area">
+        <div class="container-main">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><label for="page-home" style="cursor: pointer;">Home</label></li>
+                    <li class="breadcrumb-item active">Area Conversion</li>
+                </ol>
+            </nav>
+            <h2 class="section-title">Area Conversion</h2>
+            <div class="converter-form">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">From Unit</label>
+                            <select class="form-select" id="area-from">
+                                <option>Square Meters (m²)</option>
+                                <option>Square Kilometers (km²)</option>
+                                <option>Square Centimeters (cm²)</option>
+                                <option>Hectares (ha)</option>
+                                <option>Acres (ac)</option>
+                                <option>Square Feet (ft²)</option>
+                                <option>Square Inches (in²)</option>
+                                <option>Square Miles (mi²)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Value</label>
+                            <input type="number" class="form-control" id="area-value" placeholder="Enter value" value="1">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">To Unit</label>
+                            <select class="form-select" id="area-to">
+                                <option>Square Meters (m²)</option>
+                                <option>Square Kilometers (km²)</option>
+                                <option>Square Centimeters (cm²)</option>
+                                <option>Hectares (ha)</option>
+                                <option selected>Acres (ac)</option>
+                                <option>Square Feet (ft²)</option>
+                                <option>Square Inches (in²)</option>
+                                <option>Square Miles (mi²)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">&nbsp;</label>
+                            <button class="btn btn-primary w-100" onclick="convert('area')">Convert</button>
+                            <div id="area-result" class="mt-3 text-center fw-bold text-primary" style="font-size: 1.2rem;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h3 style="color: #667eea; margin-top: 2rem; margin-bottom: 1rem;">Conversion Chart</h3>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Unit</th>
+                            <th>Abbreviation</th>
+                            <th>Conversion to Square Meters</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Square Centimeter</td><td>cm²</td><td>0.0001 m²</td></tr>
+                        <tr><td>Square Meter</td><td>m²</td><td>1 m²</td></tr>
+                        <tr><td>Hectare</td><td>ha</td><td>10,000 m²</td></tr>
+                        <tr><td>Square Kilometer</td><td>km²</td><td>1,000,000 m²</td></tr>
+                        <tr><td>Square Inch</td><td>in²</td><td>0.00064516 m²</td></tr>
+                        <tr><td>Square Foot</td><td>ft²</td><td>0.092903 m²</td></tr>
+                        <tr><td>Acre</td><td>ac</td><td>4046.86 m²</td></tr>
+                        <tr><td>Square Mile</td><td>mi²</td><td>2,589,988 m²</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- VOLUME PAGE -->
+    <div class="page-content page-volume">
+        <div class="container-main">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><label for="page-home" style="cursor: pointer;">Home</label></li>
+                    <li class="breadcrumb-item active">Volume Conversion</li>
+                </ol>
+            </nav>
+            <h2 class="section-title">Volume Conversion</h2>
+            <div class="converter-form">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">From Unit</label>
+                            <select class="form-select" id="volume-from">
+                                <option>Milliliters (ml)</option>
+                                <option>Liters (l)</option>
+                                <option>Cubic Meters (m³)</option>
+                                <option>Cubic Centimeters (cm³)</option>
+                                <option>Fluid Ounces (fl oz)</option>
+                                <option>Cups (cup)</option>
+                                <option>Pints (pt)</option>
+                                <option>Gallons (gal)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Value</label>
+                            <input type="number" class="form-control" id="volume-value" placeholder="Enter value" value="1">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">To Unit</label>
+                            <select class="form-select" id="volume-to">
+                                <option>Milliliters (ml)</option>
+                                <option selected>Liters (l)</option>
+                                <option>Cubic Meters (m³)</option>
+                                <option>Cubic Centimeters (cm³)</option>
+                                <option>Fluid Ounces (fl oz)</option>
+                                <option>Cups (cup)</option>
+                                <option>Pints (pt)</option>
+                                <option>Gallons (gal)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">&nbsp;</label>
+                            <button class="btn btn-primary w-100" onclick="convert('volume')">Convert</button>
+                            <div id="volume-result" class="mt-3 text-center fw-bold text-primary" style="font-size: 1.2rem;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h3 style="color: #667eea; margin-top: 2rem; margin-bottom: 1rem;">Conversion Chart</h3>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Unit</th>
+                            <th>Abbreviation</th>
+                            <th>Conversion to Liters</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Milliliter</td><td>ml</td><td>0.001 l</td></tr>
+                        <tr><td>Liter</td><td>l</td><td>1 l</td></tr>
+                        <tr><td>Cubic Centimeter</td><td>cm³</td><td>0.001 l</td></tr>
+                        <tr><td>Cubic Meter</td><td>m³</td><td>1000 l</td></tr>
+                        <tr><td>Fluid Ounce</td><td>fl oz</td><td>0.0295735 l</td></tr>
+                        <tr><td>Cup</td><td>cup</td><td>0.236588 l</td></tr>
+                        <tr><td>Pint</td><td>pt</td><td>0.473176 l</td></tr>
+                        <tr><td>Gallon</td><td>gal</td><td>3.78541 l</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- MASS PAGE -->
+    <div class="page-content page-mass">
+        <div class="container-main">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><label for="page-home" style="cursor: pointer;">Home</label></li>
+                    <li class="breadcrumb-item active">Mass Conversion</li>
+                </ol>
+            </nav>
+            <h2 class="section-title">Mass Conversion</h2>
+            <div class="converter-form">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">From Unit</label>
+                            <select class="form-select" id="mass-from">
+                                <option>Milligrams (mg)</option>
+                                <option>Grams (g)</option>
+                                <option>Kilograms (kg)</option>
+                                <option>Ounces (oz)</option>
+                                <option>Pounds (lb)</option>
+                                <option>Metric Tons (t)</option>
+                                <option>Stones (st)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Value</label>
+                            <input type="number" class="form-control" id="mass-value" placeholder="Enter value" value="1">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">To Unit</label>
+                            <select class="form-select" id="mass-to">
+                                <option>Milligrams (mg)</option>
+                                <option>Grams (g)</option>
+                                <option selected>Kilograms (kg)</option>
+                                <option>Ounces (oz)</option>
+                                <option>Pounds (lb)</option>
+                                <option>Metric Tons (t)</option>
+                                <option>Stones (st)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">&nbsp;</label>
+                            <button class="btn btn-primary w-100" onclick="convert('mass')">Convert</button>
+                            <div id="mass-result" class="mt-3 text-center fw-bold text-primary" style="font-size: 1.2rem;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h3 style="color: #667eea; margin-top: 2rem; margin-bottom: 1rem;">Conversion Chart</h3>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Unit</th>
+                            <th>Abbreviation</th>
+                            <th>Conversion to Kilograms</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Milligram</td><td>mg</td><td>0.000001 kg</td></tr>
+                        <tr><td>Gram</td><td>g</td><td>0.001 kg</td></tr>
+                        <tr><td>Kilogram</td><td>kg</td><td>1 kg</td></tr>
+                        <tr><td>Ounce</td><td>oz</td><td>0.0283495 kg</td></tr>
+                        <tr><td>Pound</td><td>lb</td><td>0.453592 kg</td></tr>
+                        <tr><td>Stone</td><td>st</td><td>6.35029 kg</td></tr>
+                        <tr><td>Metric Ton</td><td>t</td><td>1000 kg</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- TEMPERATURE PAGE -->
+    <div class="page-content page-temperature">
+        <div class="container-main">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><label for="page-home" style="cursor: pointer;">Home</label></li>
+                    <li class="breadcrumb-item active">Temperature Conversion</li>
+                </ol>
+            </nav>
+            <h2 class="section-title">Temperature Conversion</h2>
+            <div class="converter-form">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">From Unit</label>
+                            <select class="form-select" id="temperature-from">
+                                <option>Celsius (°C)</option>
+                                <option>Fahrenheit (°F)</option>
+                                <option>Kelvin (K)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Value</label>
+                            <input type="number" class="form-control" id="temperature-value" placeholder="Enter value" value="0">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">To Unit</label>
+                            <select class="form-select" id="temperature-to">
+                                <option>Celsius (°C)</option>
+                                <option selected>Fahrenheit (°F)</option>
+                                <option>Kelvin (K)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">&nbsp;</label>
+                            <button class="btn btn-primary w-100" onclick="convert('temperature')">Convert</button>
+                            <div id="temperature-result" class="mt-3 text-center fw-bold text-primary" style="font-size: 1.2rem;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h3 style="color: #667eea; margin-top: 2rem; margin-bottom: 1rem;">Conversion Formulas</h3>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Conversion</th>
+                            <th>Formula</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Celsius to Fahrenheit</td><td>(°C × 9/5) + 32 = °F</td></tr>
+                        <tr><td>Fahrenheit to Celsius</td><td>(°F - 32) × 5/9 = °C</td></tr>
+                        <tr><td>Celsius to Kelvin</td><td>°C + 273.15 = K</td></tr>
+                        <tr><td>Kelvin to Celsius</td><td>K - 273.15 = °C</td></tr>
+                        <tr><td>Fahrenheit to Kelvin</td><td>(°F - 32) × 5/9 + 273.15 = K</td></tr>
+                        <tr><td>Kelvin to Fahrenheit</td><td>(K - 273.15) × 9/5 + 32 = °F</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- CURRENCY PAGE -->
+    <div class="page-content page-currency">
+        <div class="container-main">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><label for="page-home" style="cursor: pointer;">Home</label></li>
+                    <li class="breadcrumb-item active">Currency Conversion</li>
+                </ol>
+            </nav>
+            <h2 class="section-title">Currency Conversion</h2>
+            <div class="converter-form">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">From Currency</label>
+                            <select class="form-select" id="currency-from">
+                                <option>US Dollar (USD)</option>
+                                <option>Euro (EUR)</option>
+                                <option>British Pound (GBP)</option>
+                                <option>Japanese Yen (JPY)</option>
+                                <option>Indian Rupee (INR)</option>
+                                <option>Australian Dollar (AUD)</option>
+                                <option>Canadian Dollar (CAD)</option>
+                                <option>Swiss Franc (CHF)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">Value</label>
+                            <input type="number" class="form-control" id="currency-value" placeholder="Enter value" value="1">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">To Currency</label>
+                            <select class="form-select" id="currency-to">
+                                <option>US Dollar (USD)</option>
+                                <option selected>Euro (EUR)</option>
+                                <option>British Pound (GBP)</option>
+                                <option>Japanese Yen (JPY)</option>
+                                <option>Indian Rupee (INR)</option>
+                                <option>Australian Dollar (AUD)</option>
+                                <option>Canadian Dollar (CAD)</option>
+                                <option>Swiss Franc (CHF)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="form-label">&nbsp;</label>
+                            <button class="btn btn-primary w-100" onclick="convert('currency')">Convert</button>
+                            <div id="currency-result" class="mt-3 text-center fw-bold text-primary" style="font-size: 1.2rem;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <h3 style="color: #667eea; margin-top: 2rem; margin-bottom: 1rem;">Exchange Rates (Reference)</h3>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Currency</th>
+                            <th>Code</th>
+                            <th>Exchange Rate to USD</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>US Dollar</td><td>USD</td><td>1.00</td></tr>
+                        <tr><td>Euro</td><td>EUR</td><td>0.92</td></tr>
+                        <tr><td>British Pound</td><td>GBP</td><td>0.79</td></tr>
+                        <tr><td>Japanese Yen</td><td>JPY</td><td>0.0067</td></tr>
+                        <tr><td>Indian Rupee</td><td>INR</td><td>0.012</td></tr>
+                        <tr><td>Australian Dollar</td><td>AUD</td><td>0.65</td></tr>
+                        <tr><td>Canadian Dollar</td><td>CAD</td><td>0.74</td></tr>
+                        <tr><td>Swiss Franc</td><td>CHF</td><td>1.10</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- HISTORY PAGE -->
+    <div class="page-content page-history">
+        <div class="container-main">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><label for="page-home" style="cursor: pointer;">Home</label></li>
+                    <li class="breadcrumb-item active">History of Measurement Units</li>
+                </ol>
+            </nav>
+            <h2 class="section-title">History of Measurement Units</h2>
+            <div class="article-content">
+                <h3>Introduction</h3>
+                <p>The history of measurement is a fascinating journey through human civilization. From the earliest attempts to quantify distance, weight, and volume to the modern metric system, measurement units have evolved significantly. This evolution reflects our growing understanding of science and our need for standardization in commerce and communication.</p>
+
+                <h3>Ancient Measurement Systems</h3>
+                <p>In ancient times, people used body parts as reference points for measurement. The "cubit" (from elbow to fingertip), the "foot," and the "hand" were common units. The ancient Egyptians, Babylonians, and Romans developed more sophisticated systems, but these varied greatly from region to region, making trade and scientific communication difficult.</p>
+                <p>The Romans developed the "mile" (from mille passus, meaning 1,000 paces), which became the basis for modern distance measurements. They also standardized weight measurements using the "libra," which evolved into the modern pound.</p>
+
+                <h3>Medieval and Renaissance Period</h3>
+                <p>During the Middle Ages, measurement systems became even more fragmented. Different kingdoms and city-states had their own standards, creating chaos in international trade. The Renaissance brought renewed interest in standardization, but it wasn't until the 18th century that a truly universal system would emerge.</p>
+
+                <h3>The Metric System</h3>
+                <p>The metric system was developed during the French Revolution as an attempt to create a universal, decimal-based system of measurement. In 1793, the French Academy of Sciences defined the meter as one ten-millionth of the distance from the North Pole to the Equator. The kilogram was defined as the mass of one liter of water.</p>
+                <p>The metric system's advantages were immediately apparent: it was decimal-based (making calculations easier), it was universal, and it was scientifically grounded. Over time, most countries in the world adopted the metric system, with the notable exceptions of the United States, Liberia, and Myanmar.</p>
+
+                <h3>The Imperial System</h3>
+                <p>The British Imperial System, standardized in 1824, was an attempt to create a unified measurement system for the British Empire. It included units like the foot, pound, and gallon. While the metric system was based on natural constants, the Imperial System was more arbitrary, making conversions more difficult.</p>
+
+                <h3>Modern Standardization</h3>
+                <p>In 1960, the International System of Units (SI) was established, building upon the metric system. The SI defined seven base units: the meter (length), kilogram (mass), second (time), ampere (electric current), kelvin (temperature), mole (amount of substance), and candela (luminous intensity). All other units are derived from these base units.</p>
+                <p>Today, the SI is the most widely used measurement system in science, medicine, and international commerce. However, the Imperial System remains in use in several countries, particularly the United States, creating the need for conversion tools like this one.</p>
+
+                <h3>Temperature Measurement</h3>
+                <p>Temperature measurement has its own interesting history. The Celsius scale was developed by Anders Celsius in 1742, defining 0°C as the freezing point of water and 100°C as the boiling point. The Fahrenheit scale, developed by Daniel Gabriel Fahrenheit in 1724, uses different reference points and is still commonly used in the United States.</p>
+                <p>The Kelvin scale, named after William Thomson (Lord Kelvin), is the absolute temperature scale used in science. It defines 0 K as absolute zero, the lowest possible temperature.</p>
+
+                <h3>Currency and Economic Measurement</h3>
+                <p>Currency conversion has become increasingly important in our globalized economy. Unlike physical measurements, currency exchange rates are not fixed but fluctuate based on market conditions, interest rates, and economic factors. Central banks and international organizations like the International Monetary Fund (IMF) play crucial roles in managing exchange rates and promoting currency stability.</p>
+
+                <h3>Future of Measurement</h3>
+                <p>As technology advances, measurement standards continue to evolve. In 2019, the SI was redefined using fundamental physical constants rather than physical artifacts. The kilogram, for example, is now defined in terms of Planck's constant rather than a physical prototype. This ensures that measurement standards are universal and unchanging, even as our technology improves.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ARTICLES PAGE -->
+    <div class="page-content page-articles">
+        <div class="container-main">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><label for="page-home" style="cursor: pointer;">Home</label></li>
+                    <li class="breadcrumb-item active">Related Articles</li>
+                </ol>
+            </nav>
+            <h2 class="section-title">Related Articles & Reading Materials</h2>
+            <div class="conversion-card">
+                <h3>Understanding the Metric System</h3>
+                <p>The metric system is a decimal-based system of measurement that has been adopted by most countries in the world. Learn about its history, advantages, and how it differs from the Imperial System.</p>
+                <p><strong>Key Topics:</strong> Decimal basis, SI units, metric prefixes, scientific notation</p>
+            </div>
+            <div class="conversion-card">
+                <h3>The Science Behind Unit Conversion</h3>
+                <p>Unit conversion is more than just multiplying by a number. Understand the mathematical principles behind converting between different measurement systems and how to avoid common errors.</p>
+                <p><strong>Key Topics:</strong> Conversion factors, dimensional analysis, significant figures, precision</p>
+            </div>
+            <div class="conversion-card">
+                <h3>Temperature Scales Explained</h3>
+                <p>From Celsius to Fahrenheit to Kelvin, temperature scales have different origins and purposes. Discover why scientists prefer the Kelvin scale and how to convert between different temperature measurements.</p>
+                <p><strong>Key Topics:</strong> Absolute zero, freezing and boiling points, thermal energy, thermodynamics</p>
+            </div>
+            <div class="conversion-card">
+                <h3>Currency Exchange and Global Economics</h3>
+                <p>Currency conversion is essential in international trade and travel. Learn about exchange rates, factors that influence them, and how to calculate conversions accurately.</p>
+                <p><strong>Key Topics:</strong> Exchange rates, forex markets, purchasing power parity, economic indicators</p>
+            </div>
+            <div class="conversion-card">
+                <h3>Historical Evolution of Weights and Measures</h3>
+                <p>From ancient body-based measurements to modern standardized units, the history of measurement reflects human progress. Explore how different civilizations approached the challenge of standardization.</p>
+                <p><strong>Key Topics:</strong> Ancient systems, medieval standards, standardization efforts, cultural differences</p>
+            </div>
+            <div class="conversion-card">
+                <h3>Precision and Accuracy in Measurements</h3>
+                <p>Precision and accuracy are not the same thing. Learn how to ensure your measurements are both precise and accurate, and understand the importance of significant figures in scientific work.</p>
+                <p><strong>Key Topics:</strong> Measurement error, calibration, uncertainty, statistical analysis</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ PAGE -->
+    <div class="page-content page-faq">
+        <div class="container-main">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><label for="page-home" style="cursor: pointer;">Home</label></li>
+                    <li class="breadcrumb-item active">FAQ</li>
+                </ol>
+            </nav>
+            <h2 class="section-title">Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <input type="checkbox" id="faq1" class="faq-checkbox">
+                <label for="faq1" class="faq-question">
+                    <span>What is the difference between the metric system and the imperial system?</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </label>
+                <div class="faq-answer">
+                    <p>The metric system is a decimal-based system where all units are related by powers of 10, making conversions easy. The imperial system uses arbitrary relationships between units (e.g., 12 inches = 1 foot, 3 feet = 1 yard). The metric system is used internationally in science and most countries, while the imperial system is primarily used in the United States.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <input type="checkbox" id="faq2" class="faq-checkbox">
+                <label for="faq2" class="faq-question">
+                    <span>How do I convert Celsius to Fahrenheit?</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </label>
+                <div class="faq-answer">
+                    <p>To convert Celsius to Fahrenheit, use the formula: (°C × 9/5) + 32 = °F. For example, 0°C equals 32°F, and 100°C equals 212°F. You can also use our temperature converter tool on this website for quick conversions.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <input type="checkbox" id="faq3" class="faq-checkbox">
+                <label for="faq3" class="faq-question">
+                    <span>Why is the meter defined as it is?</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </label>
+                <div class="faq-answer">
+                    <p>The meter was originally defined as one ten-millionth of the distance from the North Pole to the Equator. This was chosen to create a universal standard based on Earth's dimensions. Today, the meter is defined using the speed of light, making it a more precise and unchanging standard.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <input type="checkbox" id="faq4" class="faq-checkbox">
+                <label for="faq4" class="faq-question">
+                    <span>What is the SI system?</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </label>
+                <div class="faq-answer">
+                    <p>The SI (International System of Units) is the modern metric system established in 1960. It defines seven base units: meter (length), kilogram (mass), second (time), ampere (electric current), kelvin (temperature), mole (amount of substance), and candela (luminous intensity). All other units are derived from these base units.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <input type="checkbox" id="faq5" class="faq-checkbox">
+                <label for="faq5" class="faq-question">
+                    <span>How accurate are currency conversions?</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </label>
+                <div class="faq-answer">
+                    <p>Currency exchange rates fluctuate constantly based on market conditions. The rates shown in our converter are reference rates and may not reflect real-time market rates. For actual currency conversions, especially for large amounts, check with your bank or a financial institution for current rates.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <input type="checkbox" id="faq6" class="faq-checkbox">
+                <label for="faq6" class="faq-question">
+                    <span>Why do some countries still use the imperial system?</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </label>
+                <div class="faq-answer">
+                    <p>The United States, Liberia, and Myanmar are the only countries that have not officially adopted the metric system. The US has strong historical and cultural ties to the imperial system, and despite several attempts at metrication, it remains in common use. However, the scientific community in the US uses the metric system exclusively.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <input type="checkbox" id="faq7" class="faq-checkbox">
+                <label for="faq7" class="faq-question">
+                    <span>What is absolute zero?</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </label>
+                <div class="faq-answer">
+                    <p>Absolute zero is the lowest possible temperature, defined as 0 Kelvin (K), -273.15°C, or -459.67°F. At absolute zero, all molecular motion theoretically stops. It's the basis for the Kelvin temperature scale used in science.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <input type="checkbox" id="faq8" class="faq-checkbox">
+                <label for="faq8" class="faq-question">
+                    <span>How do I know if my measurements are accurate?</span>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </label>
+                <div class="faq-answer">
+                    <p>Accuracy depends on the precision of your measuring instrument and your technique. Always use calibrated instruments appropriate for the level of precision you need. Keep track of significant figures in your measurements, and be aware of potential sources of error such as temperature changes or instrument wear.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+                    <h5 class="footer-title">Metric Converter Pro</h5>
+                    <p class="mb-4">The most accurate and user-friendly unit conversion tool on the web. Supporting over 50 different units across multiple categories.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/login" target="_blank" title="Facebook Login"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://twitter.com" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/login" target="_blank" title="LinkedIn Login"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><label for="page-home">Home</label></li>
+                        <li><label for="page-history">History</label></li>
+                        <li><label for="page-articles">Articles</label></li>
+                        <li><label for="page-faq">FAQ</label></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h5 class="footer-title">Converters</h5>
+                    <ul class="footer-links">
+                        <li><label for="page-length">Length Converter</label></li>
+                        <li><label for="page-mass">Mass Converter</label></li>
+                        <li><label for="page-temperature">Temperature Converter</label></li>
+                        <li><label for="page-currency">Currency Converter</label></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="footer-title">Contact Us</h5>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope me-2"></i> support@metricpro.com</li>
+                        <li><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123 Metric Way, Unit City</li>
+                    </ul>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.835434509374!2d-122.41941548468254!3d37.7749295797591!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809c6c8f4459%3A0xb10ed6d9b5050fa5!2sSan%20Francisco%2C%20CA!5e0!3m2!1sen!2sus!4v1625564123456!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Metric Converter Pro. All rights reserved. | <a href="#" style="color: inherit;">Privacy Policy</a> | <a href="#" style="color: inherit;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="script.js"></script>
+</body>
+</html>
